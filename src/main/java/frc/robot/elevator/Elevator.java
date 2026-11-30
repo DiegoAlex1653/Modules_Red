@@ -1,0 +1,50 @@
+package frc.robot.elevator;
+
+import com.stzteam.forgemini.io.NetworkIO;
+import com.stzteam.mars.diagnostics.ModuleColorCode;
+import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
+import com.stzteam.mars.models.SubsystemBuilder;
+import com.stzteam.mars.models.Telemetry;
+import com.stzteam.mars.models.singlemodule.ModularSubsystem;
+import edu.wpi.first.wpilibj.util.Color;
+import frc.robot.configuration.KeyManager;
+import frc.robot.ElevatorIO.ElevatorInputs;
+
+public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {
+
+  public static final ModuleColorCode ON_TARGET =
+      ModuleColorCode.solid("ON_TARGET", Severity.OK, Color.kDarkGreen, "");
+  public static final ModuleColorCode AT_LIMIT =
+      ModuleColorCode.solid("AT_LIMIT", Severity.WARNING, Color.kDarkOrange, "");
+
+  public Elevator(ElevatorIO io) {
+
+    super(
+        SubsystemBuilder.<ElevatorInputs, ElevatorIO>setup()
+            .key(null) //TODO -> KeyManager.ELEVATOR_KEY
+            .hardware(io, new ElevatorInputs())
+            // TODO -> ElevatorRequestFactory is generated with JavaPoet when building the project.
+            // Replace this null with ElevatorRequestFactory.idle() once it exists.
+            .request(null)
+            .telemetry(new ElevatorTelemetry()));
+
+    this.setDefaultCommand(runRequest(() -> null));
+  }
+    
+  @Override
+  public void absolutePeriodic(ElevatorInputs inputs) {}
+
+  public static class ElevatorTelemetry extends Telemetry<ElevatorInputs> {
+
+    @Override
+    public void telemeterize(ElevatorInputs data) {
+      NetworkIO.set(KeyManager.ELEVATOR_KEY, "Timestamp", data.timestamp);
+      NetworkIO.set(KeyManager.ELEVATOR_KEY, "Ext Meters", data.extMeters);
+      NetworkIO.set(KeyManager.ELEVATOR_KEY, "Velocity Mps", data.velocityMps);
+      NetworkIO.set(KeyManager.ELEVATOR_KEY, "Applied Volts", data.appliedVolts);
+    }
+  }
+
+  @Override
+  public void simulationPeriodic() {}
+}
