@@ -1,45 +1,38 @@
-package frc.robot;
+package frc.robot.arm;
 
 import com.stzteam.forgemini.io.NetworkIO;
-import com.stzteam.mars.diagnostics.ModuleColorCode;
-import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
 import com.stzteam.mars.models.SubsystemBuilder;
 import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
-import edu.wpi.first.wpilibj.util.Color;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.arm.ArmIO.ArmInputs;
 import frc.robot.configuration.KeyManager;
-import frc.robot.ArmIO.ArmInputs;
+import frc.robot.requests.ArmRequest;
 
 public class Arm extends ModularSubsystem<ArmInputs, ArmIO> {
 
-  public static final ModuleColorCode ON_TARGET =
-      ModuleColorCode.solid("ON_TARGET", Severity.OK, Color.kDarkGreen, "");
-
   public Arm(ArmIO io) {
-
     super(
         SubsystemBuilder.<ArmInputs, ArmIO>setup()
-            .key(null) //TODO -> KeyManager.ARM_KEY
+            .key(KeyManager.ARM_KEY)
             .hardware(io, new ArmInputs())
-            // TODO -> ArmRequestFactory is generated with JavaPoet when building the project.
-            // Replace this null with ArmRequestFactory.idle() once it exists.
-            .request(null)
+            .request(new ArmRequest.Hold())   
             .telemetry(new ArmTelemetry()));
-
-    this.setDefaultCommand(runRequest(() -> null));
   }
-    
+
+  public Command armToAngle(double angleDeg) {
+    return runRequestUntilDone(() -> new ArmRequest.Position().withAngle(angleDeg));
+  }
+
   @Override
   public void absolutePeriodic(ArmInputs inputs) {}
 
   public static class ArmTelemetry extends Telemetry<ArmInputs> {
-
     @Override
     public void telemeterize(ArmInputs data) {
-      NetworkIO.set(KeyManager.ARM_KEY, "Timestamp", data.timestamp);
       NetworkIO.set(KeyManager.ARM_KEY, "Angle Deg", data.angleDeg);
       NetworkIO.set(KeyManager.ARM_KEY, "Applied Volts", data.appliedVolts);
-      NetworkIO.set(KeyManager.ARM_KEY, "Velocity Deg Per Sec", data.velocityDegPerSec);
     }
   }
 

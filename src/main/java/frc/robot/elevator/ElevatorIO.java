@@ -16,12 +16,8 @@ public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
 
     @Unit(value = "Volts", group = "Elevator")
     public double appliedVolts = 0;
-
   }
 
-  public void applyOutput(@Unit(value = "Volts", group = "Elevator") double volts);
-
-    // TODO -> add the specific hardware methods for this IO here
-    // (e.g., setPosition, resetPosition, stopAll...). The wizard only generates
-    // the minimum contract (inputs + applyOutput).
+  public void setExtension(@Unit(value = "Meters", group = "Elevator") double meters); 
+  public void holdPosition();                                                          
 }
