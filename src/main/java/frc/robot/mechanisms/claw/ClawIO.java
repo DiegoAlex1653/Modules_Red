@@ -1,4 +1,4 @@
-package frc.robot.claw;
+package frc.robot.mechanisms.claw;
 
 import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;

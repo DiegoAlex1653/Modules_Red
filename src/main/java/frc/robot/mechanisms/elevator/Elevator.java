@@ -1,4 +1,4 @@
-package frc.robot.elevator;
+package frc.robot.mechanisms.elevator;
 
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
@@ -8,7 +8,7 @@ import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 import edu.wpi.first.wpilibj.util.Color;
 import frc.robot.configuration.KeyManager;
-import frc.robot.ElevatorIO.ElevatorInputs;
+import frc.robot.mechanisms.elevator.ElevatorIO.ElevatorInputs;
 
 public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {
 
@@ -21,7 +21,7 @@ public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {
 
     super(
         SubsystemBuilder.<ElevatorInputs, ElevatorIO>setup()
-            .key(null) //TODO -> KeyManager.ELEVATOR_KEY
+            .key(KeyManager.ELEVATOR_KEY)
             .hardware(io, new ElevatorInputs())
             // TODO -> ElevatorRequestFactory is generated with JavaPoet when building the project.
             // Replace this null with ElevatorRequestFactory.idle() once it exists.

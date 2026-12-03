@@ -1,4 +1,4 @@
-package frc.robot;
+package frc.robot.mechanisms.arm;
 
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
@@ -8,7 +8,7 @@ import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 import edu.wpi.first.wpilibj.util.Color;
 import frc.robot.configuration.KeyManager;
-import frc.robot.ArmIO.ArmInputs;
+import frc.robot.mechanisms.arm.ArmIO.ArmInputs;
 
 public class Arm extends ModularSubsystem<ArmInputs, ArmIO> {
 

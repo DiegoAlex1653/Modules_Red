@@ -1,4 +1,4 @@
-package frc.robot.arm;
+package frc.robot.mechanisms.arm;
 
 import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;

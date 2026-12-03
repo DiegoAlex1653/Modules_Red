@@ -1,4 +1,4 @@
-package frc.robot.claw;
+package frc.robot.mechanisms.claw;
 
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
@@ -8,7 +8,7 @@ import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 import edu.wpi.first.wpilibj.util.Color;
 import frc.robot.configuration.KeyManager;
-import frc.robot.ClawIO.ClawInputs;
+import frc.robot.mechanisms.claw.ClawIO.ClawInputs;
 
 public class Claw extends ModularSubsystem<ClawInputs, ClawIO> {
 
@@ -21,7 +21,7 @@ public class Claw extends ModularSubsystem<ClawInputs, ClawIO> {
 
     super(
         SubsystemBuilder.<ClawInputs, ClawIO>setup()
-            .key(null) //TODO -> KeyManager.CLAW_KEY
+            .key(KeyManager.CLAW_KEY)
             .hardware(io, new ClawInputs())
             // TODO -> ClawRequestFactory is generated with JavaPoet when building the project.
             // Replace this null with ClawRequestFactory.idle() once it exists.
