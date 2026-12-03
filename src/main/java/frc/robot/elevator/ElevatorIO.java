@@ -19,5 +19,5 @@ public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
   }
 
   public void setExtension(@Unit(value = "Meters", group = "Elevator") double meters); 
-  public void holdPosition();                                                          
+  public void holdPosition();                                                
 }
