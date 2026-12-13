@@ -23,8 +23,6 @@ public class Claw extends ModularSubsystem<ClawInputs, ClawIO> {
         SubsystemBuilder.<ClawInputs, ClawIO>setup()
             .key(KeyManager.CLAW_KEY)
             .hardware(io, new ClawInputs())
-            // TODO -> ClawRequestFactory is generated with JavaPoet when building the project.
-            // Replace this null with ClawRequestFactory.idle() once it exists.
             .request(null)
             .telemetry(new ClawTelemetry()));
 
