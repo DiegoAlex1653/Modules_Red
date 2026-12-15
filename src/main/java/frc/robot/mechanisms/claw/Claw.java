@@ -32,7 +32,7 @@ public class Claw extends ModularSubsystem<ClawInputs, ClawIO> implements ClawCo
             .request(ClawRequestFactory.idle())
             .telemetry(new ClawTelemetry()));
 
-    this.setDefaultCommand(Stop());
+    this.setDefaultCommand(stop());
   }
 
   @Override

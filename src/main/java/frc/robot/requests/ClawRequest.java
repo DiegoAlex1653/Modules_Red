@@ -16,7 +16,7 @@ import frc.robot.mechanisms.claw.ClawIO.ClawInputs;
 public interface ClawRequest extends Request<ClawInputs, ClawIO> {
 
   public static final ModuleColorCode IDLE =
-      ModuleColorCode.solid("IDLE", Severity.OK, Color.kLightPink, "Claw ya la tiene");
+      ModuleColorCode.solid("IDLE", Severity.OK, Color.kLightPink, "Claw en reposo");
     
       public static final ModuleColorCode GRABBING  =
         ModuleColorCode.solid("GRABBING", Severity.WARNING, Color.kYellow, "Claw agarrando");
@@ -32,7 +32,7 @@ public interface ClawRequest extends Request<ClawInputs, ClawIO> {
         
     
 
-@CreateCommand(name = "Stop")                  
+@CreateCommand(name = "stop")                  
 public static class Idle implements ClawRequest {
 
   @Override
@@ -42,7 +42,7 @@ public static class Idle implements ClawRequest {
 
   }
 }
-@CreateCommand(name = "Grab")
+@CreateCommand(name = "grab")
 public static class Grab implements ClawRequest {
 
   @Override
@@ -61,7 +61,7 @@ public static class HoldPiece implements ClawRequest {
   }
 }
 
-@CreateCommand(name = "Release")
+@CreateCommand(name = "release")
 public static class Release implements ClawRequest {
   
   @Override
@@ -71,6 +71,9 @@ public static class Release implements ClawRequest {
   }
 
 }
+
+
+  
  
 
 }

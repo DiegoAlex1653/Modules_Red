@@ -1,5 +1,7 @@
 package frc.robot.mechanisms.elevator;
 
+import java.util.function.Supplier;
+
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
@@ -7,10 +9,14 @@ import com.stzteam.mars.models.SubsystemBuilder;
 import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 import edu.wpi.first.wpilibj.util.Color;
+import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.configuration.KeyManager;
 import frc.robot.mechanisms.elevator.ElevatorIO.ElevatorInputs;
+import frc.robot.requests.ElevatorCommands;
+import frc.robot.requests.ElevatorRequest;
+import frc.robot.requests.ElevatorRequestFactory;
 
-public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {
+public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> implements ElevatorCommands {
 
   public static final ModuleColorCode ON_TARGET =
       ModuleColorCode.solid("ON_TARGET", Severity.OK, Color.kDarkGreen, "");
@@ -23,14 +29,17 @@ public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {
         SubsystemBuilder.<ElevatorInputs, ElevatorIO>setup()
             .key(KeyManager.ELEVATOR_KEY)
             .hardware(io, new ElevatorInputs())
-            // TODO -> ElevatorRequestFactory is generated with JavaPoet when building the project.
-            // Replace this null with ElevatorRequestFactory.idle() once it exists.
-            .request(null)
+            .request(ElevatorRequestFactory.idle())
             .telemetry(new ElevatorTelemetry()));
 
-    this.setDefaultCommand(runRequest(() -> null));
+    this.setDefaultCommand(stop());
   }
-    
+
+  @Override
+  public Command setControl(Supplier<ElevatorRequest> request) {
+    return runRequest(request);
+  }
+
   @Override
   public void absolutePeriodic(ElevatorInputs inputs) {}
 
