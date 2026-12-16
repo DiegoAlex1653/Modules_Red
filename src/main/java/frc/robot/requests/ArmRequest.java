@@ -2,15 +2,18 @@ package frc.robot.requests;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
+import com.stzteam.features.marsprocessor.CreateCommand;
+import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
 import com.stzteam.mars.requests.Request;
-import frc.robot.arm.ArmIO;
+
 import edu.wpi.first.wpilibj.util.Color;
+import frc.robot.arm.ArmIO;
 import frc.robot.arm.ArmIO.ArmInputs;
 
-@RequestFactory
+@RequestFactory 
 public interface ArmRequest extends Request<ArmInputs, ArmIO> {
 
   ModuleColorCode HOLDING   = ModuleColorCode.solid("HOLDING", Severity.OK, Color.kGray, "Brazo quieto.");

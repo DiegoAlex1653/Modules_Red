@@ -1,6 +1,5 @@
 package frc.robot.mechanismsConstants;
 
-// valores provisonales
 public final class IntakeConstants {
 
     private IntakeConstants() {}

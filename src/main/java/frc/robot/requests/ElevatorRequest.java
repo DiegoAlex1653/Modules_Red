@@ -1,6 +1,9 @@
 package frc.robot.requests;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
+
+import com.stzteam.features.marsprocessor.CreateCommand;
+import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
@@ -24,7 +27,6 @@ public interface ElevatorRequest extends Request<ElevatorInputs, ElevatorIO> {
       return ActionStatus.of(HOLDING);
     }
   }
-
   @CreateCommand(name = "elevatorTo")
   class Position implements ElevatorRequest {
     private double meters = 0.0;

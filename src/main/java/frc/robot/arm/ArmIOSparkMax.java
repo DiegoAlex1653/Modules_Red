@@ -9,6 +9,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
+
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.controller.ProfiledPIDController;
@@ -33,7 +34,7 @@ public class ArmIOSparkMax implements ArmIO {
     config.idleMode(IdleMode.kBrake).smartCurrentLimit(40);
     config.encoder
         .positionConversionFactor(360.0 / ARM_GEARING)          
-        .velocityConversionFactor(360.0 / ARM_GEARING / 60.0); 
+        .velocityConversionFactor(360.0 / ARM_GEARING / 60.0);  
     leader.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     SparkMaxConfig followerConfig = new SparkMaxConfig();

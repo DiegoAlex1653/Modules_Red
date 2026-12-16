@@ -1,5 +1,7 @@
 package frc.robot.arm;
 
+import java.util.function.Supplier;
+
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.models.SubsystemBuilder;
 import com.stzteam.mars.models.Telemetry;
@@ -8,21 +10,23 @@ import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.arm.ArmIO.ArmInputs;
 import frc.robot.configuration.KeyManager;
+import frc.robot.requests.ArmCommands;
 import frc.robot.requests.ArmRequest;
+import frc.robot.requests.ArmRequestFactory;
 
-public class Arm extends ModularSubsystem<ArmInputs, ArmIO> {
+public class Arm extends ModularSubsystem<ArmInputs, ArmIO> implements ArmCommands {
 
   public Arm(ArmIO io) {
     super(
         SubsystemBuilder.<ArmInputs, ArmIO>setup()
             .key(KeyManager.ARM_KEY)
             .hardware(io, new ArmInputs())
-            .request(new ArmRequest.Hold())   
+            .request(ArmRequestFactory.hold()) 
             .telemetry(new ArmTelemetry()));
   }
-
-  public Command armToAngle(double angleDeg) {
-    return runRequestUntilDone(() -> new ArmRequest.Position().withAngle(angleDeg));
+  @Override
+  public Command setControl(Supplier<ArmRequest> request) {
+    return runRequestUntilDone(request);
   }
 
   @Override

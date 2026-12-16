@@ -1,5 +1,7 @@
 package frc.robot.elevator;
 
+import java.util.function.Supplier;
+
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.models.SubsystemBuilder;
 import com.stzteam.mars.models.Telemetry;
@@ -7,22 +9,25 @@ import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.configuration.KeyManager;
-import frc.robot.elevator.ElevatorIO.ElevatorInputs;
+import frc.robot.requests.ElevatorCommands;
 import frc.robot.requests.ElevatorRequest;
+import frc.robot.requests.ElevatorRequestFactory;
+import frc.robot.elevator.ElevatorIO.ElevatorInputs;
 
-public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {
+public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> implements ElevatorCommands {
 
   public Elevator(ElevatorIO io) {
     super(
         SubsystemBuilder.<ElevatorInputs, ElevatorIO>setup()
             .key(KeyManager.ELEVATOR_KEY)
             .hardware(io, new ElevatorInputs())
-            .request(new ElevatorRequest.Hold())   
+            .request(ElevatorRequestFactory.hold())
             .telemetry(new ElevatorTelemetry()));
   }
-
-  public Command elevatorTo(double meters) {
-    return runRequestUntilDone(() -> new ElevatorRequest.Position().withMeters(meters));
+  
+  @Override
+  public Command setControl(Supplier<ElevatorRequest> request) {
+    return runRequestUntilDone(request);
   }
 
   @Override

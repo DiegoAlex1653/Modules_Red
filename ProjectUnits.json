@@ -1,0 +1,21 @@
+{
+  "Elevator": {
+    "ElevatorInputs.velocityMps": "MetersPerSecond",
+    "ElevatorIO.setExtension(meters)": "Meters",
+    "ElevatorInputs.extMeters": "Meters",
+    "ElevatorInputs.appliedVolts": "Volts"
+  },
+  "Arm": {
+    "ArmIO.setAngle(angleDeg)": "Degrees",
+    "ArmInputs.velocityDegPerSec": "DegreesPerSecond",
+    "ArmInputs.angleDeg": "Degrees",
+    "ArmInputs.appliedVolts": "Volts"
+  },
+  "Claw": {
+    "ClawInputs.velocityDegPerSec": "DegreesPerSecond",
+    "ClawInputs.angleDeg": "Degrees",
+    "ClawIO.applyOutput(volts)": "Volts",
+    "ClawIO.setAngle(angleDeg)": "Degrees",
+    "ClawInputs.appliedVolts": "Volts"
+  }
+}

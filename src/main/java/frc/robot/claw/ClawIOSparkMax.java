@@ -2,8 +2,8 @@ package frc.robot.claw;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
-import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
+import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -12,7 +12,6 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
-
 
 public class ClawIOSparkMax implements ClawIO {
 
@@ -25,10 +24,10 @@ public class ClawIOSparkMax implements ClawIO {
 
   public ClawIOSparkMax() {
     SparkMaxConfig config = new SparkMaxConfig();
-   
+  
     config.idleMode(IdleMode.kBrake).smartCurrentLimit(CLAW_CURRENT_LIMIT_A);
     config.encoder
-        .positionConversionFactor(360.0 / CLAW_GEARING)         
+        .positionConversionFactor(360.0 / CLAW_GEARING) 
         .velocityConversionFactor(360.0 / CLAW_GEARING / 60.0);  
     motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 

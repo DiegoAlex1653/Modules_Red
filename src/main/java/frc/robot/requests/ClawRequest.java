@@ -2,6 +2,8 @@ package frc.robot.requests;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
+import com.stzteam.features.marsprocessor.CreateCommand;
+import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
@@ -11,7 +13,7 @@ import edu.wpi.first.wpilibj.util.Color;
 import frc.robot.claw.ClawIO;
 import frc.robot.claw.ClawIO.ClawInputs;
 
-@RequestFactory
+@RequestFactory 
 public interface ClawRequest extends Request<ClawInputs, ClawIO> {
 
   ModuleColorCode HAS_PIECE = ModuleColorCode.solid("HAS_PIECE", Severity.OK, Color.kForestGreen, "Cubo agarrado.");
@@ -26,7 +28,6 @@ public interface ClawRequest extends Request<ClawInputs, ClawIO> {
     boolean stopped = Math.abs(data.velocityDegPerSec) < CLAW_STOPPED_DEG_PER_SEC;
     return inRange && stopped;
   }
-
   class Hold implements ClawRequest {
     @Override
     public ActionStatus apply(ClawInputs data, ClawIO actor) {
@@ -50,7 +51,6 @@ public interface ClawRequest extends Request<ClawInputs, ClawIO> {
       return ActionStatus.of(OPENING);
     }
   }
-
   @CreateCommand(name = "gripCube")
   class GripCube implements ClawRequest {
     @Override
@@ -60,10 +60,10 @@ public interface ClawRequest extends Request<ClawInputs, ClawIO> {
         return ActionStatus.of(HAS_PIECE);
       }
       if (data.angleDeg <= CLAW_CUBE_MIN_DEG) {
-        actor.stop();                        
+        actor.stop();                     
         return ActionStatus.of(NO_PIECE);
       }
-      actor.applyOutput(CLAW_CLOSE_VOLTS);    
+      actor.applyOutput(CLAW_CLOSE_VOLTS); 
       return ActionStatus.of(GRIPPING);
     }
   }

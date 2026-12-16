@@ -28,7 +28,6 @@ public class OperatorBindings implements Binding {
 
   @Override
   public void bind() {
-    
     oi.getActionButtons().bottom().onTrue(IntakeRequest.grabCube(arm, elevator, claw));
   }
 }
