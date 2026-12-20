@@ -12,6 +12,12 @@ public interface ClawIO extends IO<ClawIO.ClawInputs> {
     @Unit(value = "Volts", group = "Claw")
     public double appliedVolts = 0;
 
+    @Unit(value = "Rotations", group = "Claw")
+    public double positionRot = 0;
+
+    @Unit(value = "Amps", group = "Claw")
+    public double currentAmps = 0;
+
   }
 
   public void applyOutput(@Unit(value = "Volts", group = "Claw") double volts);
