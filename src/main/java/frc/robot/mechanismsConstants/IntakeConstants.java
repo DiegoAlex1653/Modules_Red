@@ -14,6 +14,8 @@ public final class IntakeConstants {
     public static final double ARM_MAX_DEG = 100.0;
     public static final double ARM_START_DEG = 90.0;  
     public static final double ARM_TOLERANCE_DEG = 3.0;
+    public static final double INTAKE_REST_DEG = 0.0;
+    public static final double INTAKE_GRAB_DEG = -40.0; // originally -45, but the arm is limited to ARM_MIN_DEG
 
     public static final int ELEVATOR_LEADER_ID = 23;
     public static final int ELEVATOR_FOLLOWER_ID = 24;
