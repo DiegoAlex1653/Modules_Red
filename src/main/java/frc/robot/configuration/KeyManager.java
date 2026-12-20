@@ -4,6 +4,7 @@ import com.stzteam.mars.blackboard.BlackboardKey;
 
 public class KeyManager {
 
+    public static String SUPERSTRUCTURE_KEY;
     private KeyManager() {}
 
     public static final String ARM_KEY = "Arm";
