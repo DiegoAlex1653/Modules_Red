@@ -1,28 +1,36 @@
 package frc.robot.requests;
 
+import static frc.robot.mechanismsConstants.IntakeConstants.*;
+
 import com.stzteam.features.marsprocessor.CreateCommand;
 import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
 import com.stzteam.mars.diagnostics.GlobalColorCode;
+import com.stzteam.mars.diagnostics.ModuleColorCode;
+import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
 import com.stzteam.mars.requests.Request;
-
-import edu.wpi.first.math.MathUtil;
-import frc.robot.mechanisms.arm.Arm;
 import frc.robot.mechanisms.arm.ArmIO;
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.wpilibj.util.Color;
 import frc.robot.mechanisms.arm.ArmIO.ArmInputs;
 
-/**
- * Requests for the arm. On build, MarsProcessor generates:
- *   - ArmRequestFactory: idle(), voltageOut(), position()
- *   (the "idle" command is named stop() because Subsystem already has idle())
- *   - a commands interface with one method per @CreateCommand
- */
 @RequestFactory
 public interface ArmRequest extends Request<ArmInputs, ArmIO> {
 
-  /** Motor off. */
+  ModuleColorCode HOLDING   = ModuleColorCode.solid("HOLDING", Severity.OK, Color.kGray, "Brazo quieto.");
+  ModuleColorCode MOVING    = ModuleColorCode.solid("MOVING", Severity.WARNING, Color.kYellow, "Moviendo a %.1f grados.");
+  ModuleColorCode ON_TARGET = ModuleColorCode.solid("ON_TARGET", Severity.OK, Color.kDarkGreen, "En el objetivo.");
+
+  class Hold implements ArmRequest {
+    @Override
+    public ActionStatus apply(ArmInputs data, ArmIO actor) {
+      actor.holdPosition();
+      return ActionStatus.of(HOLDING);
+    }
+  }
+
   @CreateCommand(name = "stop")
-  public static class Idle implements ArmRequest {
+  class Idle implements ArmRequest {
     @Override
     public ActionStatus apply(ArmInputs inputs, ArmIO io) {
       io.applyOutput(0);
@@ -30,9 +38,8 @@ public interface ArmRequest extends Request<ArmInputs, ArmIO> {
     }
   }
 
-  /** Raw voltage, for manual control and testing. */
   @CreateCommand(name = "setVoltage")
-  public static class VoltageOut implements ArmRequest {
+  class VoltageOut implements ArmRequest {
     private double volts = 0;
 
     public VoltageOut withVolts(double volts) {
@@ -47,57 +54,53 @@ public interface ArmRequest extends Request<ArmInputs, ArmIO> {
     }
   }
 
+  @CreateCommand(name = "armToAngle")
+  class Position implements ArmRequest {
+    private double angleDeg = ARM_START_DEG;
 
-  @CreateCommand(name = "goToAngle")
-  public static class Position implements ArmRequest {
-
-    private double targetDeg = 0;
-
-    public Position withTargetDeg(double targetDeg) {
-      this.targetDeg = targetDeg;
+    public Position withAngle(double angleDeg) {
+      this.angleDeg = angleDeg;
       return this;
     }
 
     @Override
-    public ActionStatus apply(ArmInputs inputs, ArmIO io) {
-      return moveToAngle(targetDeg, inputs, io);
+    public ActionStatus apply(ArmInputs data, ArmIO actor) {
+      actor.setAngle(angleDeg);
+      if (Math.abs(angleDeg - data.angleDeg) < ARM_TOLERANCE_DEG) {
+        return ActionStatus.of(ON_TARGET);
+      }
+      return ActionStatus.of(MOVING, angleDeg);
+    }
+
+    @Override
+    public boolean isSameRequest(Request<ArmInputs, ArmIO> other) {
+      return other instanceof Position p && p.angleDeg == this.angleDeg;
     }
   }
 
-  /** Intake at rest (0°), for driving around. */
+  /** Intake at rest, for driving around. */
   @CreateCommand(name = "restIntake")
-  public static class RestIntake implements ArmRequest {
-    public static final double REST_DEG = 0.0;
-
+  class RestIntake implements ArmRequest {
     @Override
-    public ActionStatus apply(ArmInputs inputs, ArmIO io) {
-      return moveToAngle(REST_DEG, inputs, io);
+    public ActionStatus apply(ArmInputs data, ArmIO actor) {
+      actor.setAngle(INTAKE_REST_DEG);
+      if (Math.abs(INTAKE_REST_DEG - data.angleDeg) < ARM_TOLERANCE_DEG) {
+        return ActionStatus.of(ON_TARGET);
+      }
+      return ActionStatus.of(MOVING, INTAKE_REST_DEG);
     }
   }
 
-  /** Intake lowered to the grab/score angle (-45°, to be confirmed on the robot). */
+  /** Intake lowered to the grab angle. */
   @CreateCommand(name = "moveIntake")
-  public static class MoveIntake implements ArmRequest {
-    public static final double SCORE_DEG = -45.0;
-
+  class MoveIntake implements ArmRequest {
     @Override
-    public ActionStatus apply(ArmInputs inputs, ArmIO io) {
-      return moveToAngle(SCORE_DEG, inputs, io);
+    public ActionStatus apply(ArmInputs data, ArmIO actor) {
+      actor.setAngle(INTAKE_GRAB_DEG);
+      if (Math.abs(INTAKE_GRAB_DEG - data.angleDeg) < ARM_TOLERANCE_DEG) {
+        return ActionStatus.of(ON_TARGET);
+      }
+      return ActionStatus.of(MOVING, INTAKE_GRAB_DEG);
     }
-  }
-
-  /** Simple bang-bang move: ±3 V toward the target, stop within 2°. */
-  private static ActionStatus moveToAngle(double targetDeg, ArmInputs inputs, ArmIO io) {
-    double currentDeg = inputs.angleDeg;
-
-    // Close enough: stop the motor, we arrived
-    if (Math.abs(targetDeg - currentDeg) < 2) {
-      io.applyOutput(0);
-      return ActionStatus.of(Arm.ON_TARGET);
-    }
-
-    // Below the target: go up. Above the target: go down.
-    io.applyOutput(currentDeg < targetDeg ? 3 : -3);
-    return ActionStatus.of(GlobalColorCode.WORKING);
   }
 }
