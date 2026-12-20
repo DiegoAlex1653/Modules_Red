@@ -1,6 +1,5 @@
 {
   "Elevator": {
-    "ElevatorInputs.currentAmps": "Amps",
     "ElevatorIO.applyOutput(volts)": "Volts",
     "ElevatorInputs.velocityMps": "MetersPerSecond",
     "ElevatorInputs.extMeters": "Meters",
@@ -13,9 +12,7 @@
     "ArmInputs.appliedVolts": "Volts"
   },
   "Claw": {
-    "ClawInputs.currentAmps": "Amps",
     "ClawIO.applyOutput(volts)": "Volts",
-    "ClawInputs.appliedVolts": "Volts",
-    "ClawInputs.positionRot": "Rotations"
+    "ClawInputs.appliedVolts": "Volts"
   }
 }

@@ -17,9 +17,6 @@ public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
     @Unit(value = "Volts", group = "Elevator")
     public double appliedVolts = 0;
 
-    @Unit(value = "Amps", group = "Elevator")
-    public double currentAmps = 0;
-
   }
 
   public void applyOutput(@Unit(value = "Volts", group = "Elevator") double volts);
