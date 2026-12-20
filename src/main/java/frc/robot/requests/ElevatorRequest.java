@@ -1,14 +1,16 @@
 package frc.robot.requests;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
+import com.stzteam.features.marsprocessor.CreateCommand;
+import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
 import com.stzteam.mars.requests.Request;
 
 import edu.wpi.first.wpilibj.util.Color;
-import frc.robot.elevator.ElevatorIO;
-import frc.robot.elevator.ElevatorIO.ElevatorInputs;
+import frc.robot.mechanisms.elevator.ElevatorIO;
+import frc.robot.mechanisms.elevator.ElevatorIO.ElevatorInputs;
 
 @RequestFactory
 public interface ElevatorRequest extends Request<ElevatorInputs, ElevatorIO> {

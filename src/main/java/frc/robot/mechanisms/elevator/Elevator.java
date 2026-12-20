@@ -1,4 +1,4 @@
-package frc.robot.elevator;
+package frc.robot.mechanisms.elevator;
 
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.models.SubsystemBuilder;
@@ -7,7 +7,7 @@ import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.configuration.KeyManager;
-import frc.robot.elevator.ElevatorIO.ElevatorInputs;
+import frc.robot.mechanisms.elevator.ElevatorIO.ElevatorInputs;
 import frc.robot.requests.ElevatorRequest;
 
 public class Elevator extends ModularSubsystem<ElevatorInputs, ElevatorIO> {

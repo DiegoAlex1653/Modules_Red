@@ -1,4 +1,4 @@
-package frc.robot.claw;
+package frc.robot.mechanisms.claw;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
@@ -44,6 +44,8 @@ public class ClawIOSparkMax implements ClawIO {
     inputs.angleDeg = encoder.getPosition();
     inputs.velocityDegPerSec = encoder.getVelocity();
     inputs.appliedVolts = motor.getAppliedOutput() * motor.getBusVoltage();
+    inputs.positionRot = encoder.getPosition() / 360.0;
+    inputs.currentAmps = motor.getOutputCurrent();
   }
 
   @Override

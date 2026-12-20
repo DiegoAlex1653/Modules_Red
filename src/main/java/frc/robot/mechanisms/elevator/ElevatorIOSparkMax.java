@@ -1,4 +1,4 @@
-package frc.robot.elevator;
+package frc.robot.mechanisms.elevator;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
@@ -51,6 +51,13 @@ public class ElevatorIOSparkMax implements ElevatorIO {
     inputs.extMeters = encoder.getPosition();
     inputs.velocityMps = encoder.getVelocity();
     inputs.appliedVolts = leader.getAppliedOutput() * leader.getBusVoltage();
+    inputs.currentAmps = leader.getOutputCurrent();
+  }
+
+  @Override
+  public void applyOutput(double volts) {
+    enabled = false;
+    leader.setVoltage(MathUtil.clamp(volts, -12, 12));
   }
 
   @Override

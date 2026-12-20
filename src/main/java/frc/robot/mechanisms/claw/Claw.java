@@ -1,4 +1,4 @@
-package frc.robot.claw;
+package frc.robot.mechanisms.claw;
 
 import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.models.SubsystemBuilder;
@@ -6,7 +6,7 @@ import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.claw.ClawIO.ClawInputs;
+import frc.robot.mechanisms.claw.ClawIO.ClawInputs;
 import frc.robot.configuration.KeyManager;
 import frc.robot.requests.ClawRequest;
 

@@ -5,12 +5,12 @@ import com.stzteam.mars.builder.Environment.RunMode;
 import com.stzteam.mars.operator.ControllerOI;
 import com.stzteam.mars.operator.XboxOI;
 
-import frc.robot.arm.Arm;
-import frc.robot.arm.ArmIOSparkMax;
-import frc.robot.claw.Claw;
-import frc.robot.claw.ClawIOSparkMax;
-import frc.robot.elevator.Elevator;
-import frc.robot.elevator.ElevatorIOSparkMax;
+import frc.robot.mechanisms.arm.Arm;
+import frc.robot.mechanisms.arm.ArmIOSparkMax;
+import frc.robot.mechanisms.claw.Claw;
+import frc.robot.mechanisms.claw.ClawIOSparkMax;
+import frc.robot.mechanisms.elevator.Elevator;
+import frc.robot.mechanisms.elevator.ElevatorIOSparkMax;
 
 public class Manifest {
 

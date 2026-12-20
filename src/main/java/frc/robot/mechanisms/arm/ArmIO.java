@@ -1,4 +1,4 @@
-package frc.robot.arm;
+package frc.robot.mechanisms.arm;
 
 import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;
@@ -18,6 +18,13 @@ public interface ArmIO extends IO<ArmIO.ArmInputs> {
     public double velocityDegPerSec = 0;
   }
 
-  public void setAngle(@Unit(value = "Degrees", group = "Arm") double angleDeg); 
-  public void holdPosition();                                                     
+  public void applyOutput(@Unit(value = "Volts", group = "Arm") double volts);
+
+  default void setAngle(@Unit(value = "Degrees", group = "Arm") double angleDeg) {
+    applyOutput(0);
+  }
+
+  default void holdPosition() {
+    applyOutput(0);
+  }
 }

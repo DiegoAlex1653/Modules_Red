@@ -1,4 +1,4 @@
-package frc.robot.arm;
+package frc.robot.mechanisms.arm;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
@@ -55,6 +55,12 @@ public class ArmIOSparkMax implements ArmIO {
     inputs.angleDeg = encoder.getPosition();
     inputs.velocityDegPerSec = encoder.getVelocity();
     inputs.appliedVolts = leader.getAppliedOutput() * leader.getBusVoltage();
+  }
+
+  @Override
+  public void applyOutput(double volts) {
+    enabled = false;
+    leader.setVoltage(MathUtil.clamp(volts, -12, 12));
   }
 
   @Override

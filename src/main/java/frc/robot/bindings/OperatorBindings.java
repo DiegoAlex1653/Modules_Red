@@ -3,9 +3,9 @@ package frc.robot.bindings;
 import com.stzteam.mars.models.containers.Binding;
 import com.stzteam.mars.operator.ControllerOI;
 
-import frc.robot.arm.Arm;
-import frc.robot.claw.Claw;
-import frc.robot.elevator.Elevator;
+import frc.robot.mechanisms.arm.Arm;
+import frc.robot.mechanisms.claw.Claw;
+import frc.robot.mechanisms.elevator.Elevator;
 import frc.robot.requests.IntakeRequest;
 
 public class OperatorBindings implements Binding {

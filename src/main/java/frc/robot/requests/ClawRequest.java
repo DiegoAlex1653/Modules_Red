@@ -2,14 +2,16 @@ package frc.robot.requests;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
+import com.stzteam.features.marsprocessor.CreateCommand;
+import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
 import com.stzteam.mars.requests.Request;
 
 import edu.wpi.first.wpilibj.util.Color;
-import frc.robot.claw.ClawIO;
-import frc.robot.claw.ClawIO.ClawInputs;
+import frc.robot.mechanisms.claw.ClawIO;
+import frc.robot.mechanisms.claw.ClawIO.ClawInputs;
 
 @RequestFactory
 public interface ClawRequest extends Request<ClawInputs, ClawIO> {

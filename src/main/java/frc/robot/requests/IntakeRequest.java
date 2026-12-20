@@ -4,9 +4,9 @@ import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.arm.Arm;
-import frc.robot.claw.Claw;
-import frc.robot.elevator.Elevator;
+import frc.robot.mechanisms.arm.Arm;
+import frc.robot.mechanisms.claw.Claw;
+import frc.robot.mechanisms.elevator.Elevator;
 
 public final class IntakeRequest {
 

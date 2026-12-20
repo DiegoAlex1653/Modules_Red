@@ -5,11 +5,11 @@ import com.stzteam.mars.test.TestRoutine;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.arm.Arm;
+import frc.robot.mechanisms.arm.Arm;
 import frc.robot.bindings.OperatorBindings;
-import frc.robot.claw.Claw;
+import frc.robot.mechanisms.claw.Claw;
 import frc.robot.configuration.Manifest;
-import frc.robot.elevator.Elevator;
+import frc.robot.mechanisms.elevator.Elevator;
 import frc.tests.EmptyTest;
 
 public class RobotContainer implements IRobotContainer {

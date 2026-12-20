@@ -2,13 +2,17 @@ package frc.robot.requests;
 
 import static frc.robot.mechanismsConstants.IntakeConstants.*;
 
+import com.stzteam.features.marsprocessor.CreateCommand;
+import com.stzteam.features.marsprocessor.RequestFactory;
 import com.stzteam.mars.diagnostics.ActionStatus;
+import com.stzteam.mars.diagnostics.GlobalColorCode;
 import com.stzteam.mars.diagnostics.ModuleColorCode;
 import com.stzteam.mars.diagnostics.StatusColorCode.Severity;
 import com.stzteam.mars.requests.Request;
-import frc.robot.arm.ArmIO;
+import frc.robot.mechanisms.arm.ArmIO;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.util.Color;
-import frc.robot.arm.ArmIO.ArmInputs;
+import frc.robot.mechanisms.arm.ArmIO.ArmInputs;
 
 @RequestFactory
 public interface ArmRequest extends Request<ArmInputs, ArmIO> {
@@ -22,6 +26,31 @@ public interface ArmRequest extends Request<ArmInputs, ArmIO> {
     public ActionStatus apply(ArmInputs data, ArmIO actor) {
       actor.holdPosition();
       return ActionStatus.of(HOLDING);
+    }
+  }
+
+  @CreateCommand(name = "stop")
+  class Idle implements ArmRequest {
+    @Override
+    public ActionStatus apply(ArmInputs inputs, ArmIO io) {
+      io.applyOutput(0);
+      return ActionStatus.ok();
+    }
+  }
+
+  @CreateCommand(name = "setVoltage")
+  class VoltageOut implements ArmRequest {
+    private double volts = 0;
+
+    public VoltageOut withVolts(double volts) {
+      this.volts = volts;
+      return this;
+    }
+
+    @Override
+    public ActionStatus apply(ArmInputs inputs, ArmIO io) {
+      io.applyOutput(MathUtil.clamp(volts, -12, 12));
+      return ActionStatus.of(GlobalColorCode.WORKING);
     }
   }
 
