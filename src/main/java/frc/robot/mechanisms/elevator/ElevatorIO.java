@@ -1,4 +1,4 @@
-package frc.robot.elevator;
+package frc.robot.mechanisms.elevator;
 
 import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;
@@ -16,6 +16,9 @@ public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
 
     @Unit(value = "Volts", group = "Elevator")
     public double appliedVolts = 0;
+
+    @Unit(value = "Amps", group = "Elevator")
+    public double currentAmps = 0;
 
   }
 
