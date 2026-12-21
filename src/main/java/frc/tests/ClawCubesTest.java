@@ -34,21 +34,18 @@ public class ClawCubesTest extends TestRoutine {
                     || claw.getState().angleDeg <= CLAW_CUBE_MIN_DEG,
             GRIP_TIMEOUT_S),
 
-        //Verificar que el ángulo quedó dentro del rango de cubo 
+    
         assertGreaterThan(
-            claw.getState().angleDeg,
+            () -> claw.getState().angleDeg,
             CLAW_CUBE_MIN_DEG,
             "La garra no se cerró hasta CLAW_CUBE_MIN_DEG sin cubo"),
-        assertLessThan(
-            claw.getState().angleDeg,
+        assertGreaterThan(
+            () -> claw.getState().angleDeg,
             CLAW_CUBE_MAX_DEG,
             "La garra quedó dentro de CLAW_CUBE_MAX_DEG"),
-
-        // Verificar que la velocidad esté por debajo de la constante de detenerse
-        assertLessThan(
-            Math.abs(claw.getState().velocityDegPerSec),
+        assertGreaterThan(
+            () -> Math.abs(claw.getState().velocityDegPerSec),
             CLAW_STOPPED_DEG_PER_SEC,
-            "La garra está detenida sosteniendo el cubo")
-    );
+            "La garra está detenida sosteniendo el cubo"));
   }
 }

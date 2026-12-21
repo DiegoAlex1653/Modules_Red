@@ -28,6 +28,10 @@ public class Claw extends ModularSubsystem<ClawInputs, ClawIO> implements ClawCo
     return runRequestUntilDone(request);
   }
 
+  public ClawInputs getState() {
+    return inputs;
+  }
+
   @Override
   public void absolutePeriodic(ClawInputs inputs) {}
 
