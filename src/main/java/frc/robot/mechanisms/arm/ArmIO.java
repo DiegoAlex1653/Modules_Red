@@ -17,11 +17,20 @@ public interface ArmIO extends IO<ArmIO.ArmInputs> {
     @Unit(value = "DegreesPerSecond", group = "Arm")
     public double velocityDegPerSec = 0;
 
+    public double CurrentAngle;
   }
 
   public void applyOutput(@Unit(value = "Volts", group = "Arm") double volts);
 
-    // TODO -> add the specific hardware methods for this IO here
-    // (e.g., setPosition, resetPosition, stopAll...). The wizard only generates
-    // the minimum contract (inputs + applyOutput).
+  default void setAngle(@Unit(value = "Degrees", group = "Arm") double angleDeg) {
+    applyOutput(0);
+  }
+
+  default void holdPosition() {
+    applyOutput(0);
+  }
+
+public void setCurrent(double current);
+
+public void stop();
 }

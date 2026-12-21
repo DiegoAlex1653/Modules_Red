@@ -4,6 +4,9 @@ import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;
 import com.stzteam.mars.models.singlemodule.IO;
 
+import com.stzteam.features.marsprocessor.Fallback;
+
+@Fallback
 public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
 
   public static class ElevatorInputs extends Data<ElevatorInputs> {
@@ -17,11 +20,17 @@ public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
     @Unit(value = "Volts", group = "Elevator")
     public double appliedVolts = 0;
 
+    @Unit(value = "Amps", group = "Elevator")
+    public double currentAmps = 0;
   }
 
   public void applyOutput(@Unit(value = "Volts", group = "Elevator") double volts);
 
-    // TODO -> add the specific hardware methods for this IO here
-    // (e.g., setPosition, resetPosition, stopAll...). The wizard only generates
-    // the minimum contract (inputs + applyOutput).
+  default void setExtension(@Unit(value = "Meters", group = "Elevator") double meters) {
+    applyOutput(0);
+  }
+
+  default void holdPosition() {
+    applyOutput(0);
+  }
 }
