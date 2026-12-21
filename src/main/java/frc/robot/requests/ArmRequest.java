@@ -77,4 +77,30 @@ public interface ArmRequest extends Request<ArmInputs, ArmIO> {
       return other instanceof Position p && p.angleDeg == this.angleDeg;
     }
   }
+
+  /** Intake at rest, for driving around. */
+  @CreateCommand(name = "restIntake")
+  class RestIntake implements ArmRequest {
+    @Override
+    public ActionStatus apply(ArmInputs data, ArmIO actor) {
+      actor.setAngle(INTAKE_REST_DEG);
+      if (Math.abs(INTAKE_REST_DEG - data.angleDeg) < ARM_TOLERANCE_DEG) {
+        return ActionStatus.of(ON_TARGET);
+      }
+      return ActionStatus.of(MOVING, INTAKE_REST_DEG);
+    }
+  }
+
+  /** Intake lowered to the grab angle. */
+  @CreateCommand(name = "moveIntake")
+  class MoveIntake implements ArmRequest {
+    @Override
+    public ActionStatus apply(ArmInputs data, ArmIO actor) {
+      actor.setAngle(INTAKE_GRAB_DEG);
+      if (Math.abs(INTAKE_GRAB_DEG - data.angleDeg) < ARM_TOLERANCE_DEG) {
+        return ActionStatus.of(ON_TARGET);
+      }
+      return ActionStatus.of(MOVING, INTAKE_GRAB_DEG);
+    }
+  }
 }

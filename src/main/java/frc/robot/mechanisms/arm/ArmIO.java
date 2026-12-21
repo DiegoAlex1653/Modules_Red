@@ -18,6 +18,8 @@ public interface ArmIO extends IO<ArmIO.ArmInputs> {
 
     @Unit(value = "DegreesPerSecond", group = "Arm")
     public double velocityDegPerSec = 0;
+
+    public double CurrentAngle;
   }
 
   public void applyOutput(@Unit(value = "Volts", group = "Arm") double volts);
@@ -27,6 +29,14 @@ public interface ArmIO extends IO<ArmIO.ArmInputs> {
   }
 
   default void holdPosition() {
+    applyOutput(0);
+  }
+
+  default void setCurrent(@Unit(value = "Amps", group = "Arm") double current) {
+    applyOutput(0);
+  }
+
+  default void stop() {
     applyOutput(0);
   }
 }
