@@ -4,29 +4,28 @@ import com.stzteam.forgemini.io.NetworkIO;
 import com.stzteam.mars.models.SubsystemBuilder;
 import com.stzteam.mars.models.Telemetry;
 import com.stzteam.mars.models.singlemodule.ModularSubsystem;
-
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.mechanisms.claw.ClawIO.ClawInputs;
+import java.util.function.Supplier;
 import frc.robot.configuration.KeyManager;
+import frc.robot.mechanisms.claw.ClawIO.ClawInputs;
+import frc.robot.requests.ClawCommands;
 import frc.robot.requests.ClawRequest;
+import frc.robot.requests.ClawRequestFactory;
 
-public class Claw extends ModularSubsystem<ClawInputs, ClawIO> {
+public class Claw extends ModularSubsystem<ClawInputs, ClawIO> implements ClawCommands {
 
   public Claw(ClawIO io) {
     super(
         SubsystemBuilder.<ClawInputs, ClawIO>setup()
             .key(KeyManager.CLAW_KEY)
             .hardware(io, new ClawInputs())
-            .request(new ClawRequest.Hold())   
+            .request(ClawRequestFactory.hold())
             .telemetry(new ClawTelemetry()));
   }
 
-  public Command openClaw() {
-    return runRequestUntilDone(() -> new ClawRequest.Open());
-  }
-
-  public Command gripCube() {
-    return runRequestUntilDone(() -> new ClawRequest.GripCube());
+  @Override
+  public Command setControl(Supplier<ClawRequest> request) {
+    return runRequestUntilDone(request);
   }
 
   @Override

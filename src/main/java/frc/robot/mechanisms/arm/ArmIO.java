@@ -1,9 +1,11 @@
 package frc.robot.mechanisms.arm;
 
+import com.stzteam.features.marsprocessor.Fallback;
 import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;
 import com.stzteam.mars.models.singlemodule.IO;
 
+@Fallback
 public interface ArmIO extends IO<ArmIO.ArmInputs> {
 
   public static class ArmInputs extends Data<ArmInputs> {
@@ -30,7 +32,11 @@ public interface ArmIO extends IO<ArmIO.ArmInputs> {
     applyOutput(0);
   }
 
-public void setCurrent(double current);
+  default void setCurrent(@Unit(value = "Amps", group = "Arm") double current) {
+    applyOutput(0);
+  }
 
-public void stop();
+  default void stop() {
+    applyOutput(0);
+  }
 }
