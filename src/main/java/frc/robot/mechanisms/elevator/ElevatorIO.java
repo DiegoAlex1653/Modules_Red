@@ -1,9 +1,11 @@
 package frc.robot.mechanisms.elevator;
 
+import com.stzteam.features.marsprocessor.Fallback;
 import com.stzteam.features.unitprocessor.Unit;
 import com.stzteam.mars.models.singlemodule.Data;
 import com.stzteam.mars.models.singlemodule.IO;
 
+@Fallback
 public interface ElevatorIO extends IO<ElevatorIO.ElevatorInputs> {
 
   public static class ElevatorInputs extends Data<ElevatorInputs> {

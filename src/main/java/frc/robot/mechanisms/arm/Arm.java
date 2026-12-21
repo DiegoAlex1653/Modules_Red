@@ -25,12 +25,7 @@ public class Arm extends ModularSubsystem<ArmInputs, ArmIO> implements ArmComman
 
   @Override
   public Command setControl(Supplier<ArmRequest> request) {
-    return runRequest(request);
-  }
-
-  @Override
-  public Command armToAngle(double angleDeg) {
-    return runRequestUntilDone(() -> new ArmRequest.Position().withAngle(angleDeg));
+    return runRequestUntilDone(request);
   }
 
   @Override
